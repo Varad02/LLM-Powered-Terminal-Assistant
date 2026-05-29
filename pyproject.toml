@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unix-tutor"
+version = "0.3.1"
+description = "A terminal assistant that runs shell commands from natural language using a local LLM"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Varad Kottawar", email = "varadkottawar02@gmail.com" }
+]
+keywords = ["llm", "terminal", "shell", "nlp", "ollama", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+]
+dependencies = [
+    "openai-agents>=0.0.14",
+    "openai>=1.30.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.scripts]
+unix-tutor = "unix_tutor_agent.cli:run_cli"
+unix-tutor-ui = "unix_tutor_agent.ui:run_ui"
+
+[tool.setuptools.packages.find]
+where = ["src"]
